@@ -6,6 +6,19 @@ A full-stack Employee Management System built using Spring Boot, MySQL, JPA, Hib
 
 https://employee-management-system-9w7n.onrender.com
 
+## 📸 Screenshots
+
+### Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Employee Management
+
+![Employees](screenshots/employees.png)
+
+### Department Management
+
+![Departments](screenshots/departments.png)
 ## 🚀 Features
 
 - Employee CRUD operations

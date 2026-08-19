@@ -1,107 +1,72 @@
 # Employee Management System
 
-A full-stack Employee Management System built using Spring Boot, REST APIs, Spring Data JPA, Hibernate, MySQL, HTML, CSS, and JavaScript.
+A full-stack Employee Management System built using Spring Boot, MySQL, JPA, Hibernate, HTML, CSS, and JavaScript.
 
-The application provides a clean interface for managing employees and departments with complete CRUD operations.
+## 🌐 Live Demo
 
----
+https://employee-management-system-9w7n.onrender.com
 
 ## 🚀 Features
 
-### Dashboard
-
-- Total employee count
-- Total department count
-- Average salary
-- Highest salary
-- Employee search
-- Department filtering
-- Salary sorting
-- Name sorting
-
-### Employee Management
-
-- Add employee
-- View all employees
-- Update employee
-- Delete employee
+- Employee CRUD operations
+- Department management
 - Search employees
-
-### Department Management
-
-- Add department
-- View all departments
-- Update department
-- Delete department
-- Search departments
-- Display employee count
-- Prevent deletion when employees belong to a department
-
-### Backend
-
-- RESTful APIs
-- CRUD operations
-- Spring Data JPA
-- Hibernate
-- MySQL
-- DTOs
-- Mapper
-- Service layer
-- Repository layer
-- Validation
+- Filter employees by department
+- Employee and department relationships
+- REST APIs
+- DTO-based request and response handling
 - Global exception handling
-
----
+- Input validation
+- Responsive dashboard
+- Cloud MySQL database
+- Docker-based deployment
+- Online deployment using Render
 
 ## 🛠️ Technologies Used
 
 ### Backend
-
-- Java
+- Java 21
 - Spring Boot
-- Spring Web
 - Spring Data JPA
 - Hibernate
+- REST APIs
 - Maven
 
 ### Database
-
 - MySQL
+- Aiven Cloud MySQL
 
 ### Frontend
-
 - HTML5
 - CSS3
 - JavaScript
-- Fetch API
 
-### Tools
-
-- IntelliJ IDEA
-- MySQL
-- Postman
-- Git
+### Deployment
+- Docker
+- Render
 - GitHub
 
----
-
-## 🏗️ Architecture
+## 📁 Project Structure
 
 ```text
-Frontend
-   |
-   | HTTP / REST API
-   ↓
-Controller
-   |
-   ↓
-Service
-   |
-   ↓
-Repository
-   |
-   ↓
-JPA / Hibernate
-   |
-   ↓
-MySQL
+src/
+├── main/
+│   ├── java/
+│   │   └── com/example/employee_management/
+│   │       ├── controller/
+│   │       ├── dto/
+│   │       ├── entity/
+│   │       ├── exception/
+│   │       ├── mapper/
+│   │       ├── repository/
+│   │       └── service/
+│   │
+│   └── resources/
+│       ├── static/
+│       └── application.properties
+│
+├── test/
+│
+├── Dockerfile
+├── pom.xml
+└── README.md

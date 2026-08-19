@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Hub - Departments</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+    <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                E
+            </div>
+
+            <div>
+
+                <h2>
+                    Employee Hub
+                </h2>
+
+                <span>
+                    Management System
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="navigation">
+
+
+            <!-- DASHBOARD -->
+
+            <a href="/"
+               class="nav-item">
+
+                <span>
+                    ▦
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+
+            <!-- EMPLOYEES -->
+
+            <a href="/employees.html"
+               class="nav-item">
+
+                <span>
+                    👥
+                </span>
+
+                Employees
+
+            </a>
+
+
+
+            <!-- DEPARTMENTS -->
+
+            <a href="/departments.html"
+               class="nav-item active">
+
+                <span>
+                    ▤
+                </span>
+
+                Departments
+
+            </a>
+
+
+        </nav>
+
+
+
+        <!-- SIDEBAR BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+            <div class="api-status">
+
+                <span class="status-dot">
+                </span>
+
+                <div>
+
+                    <strong>
+                        API Connected
+                    </strong>
+
+                    <small>
+                        Spring Boot
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =================================================
+         MAIN CONTENT
+    ================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+
+            <div>
+
+                <p class="breadcrumb">
+                    Departments
+                </p>
+
+
+                <h1>
+                    Department Management
+                </h1>
+
+
+                <p class="subtitle">
+                    Manage departments and view
+                    employee distribution.
+                </p>
+
+            </div>
+
+
+
+            <button
+                    class="primary-btn"
+                    onclick="openDepartmentModal()">
+
+                <span>
+                    +
+                </span>
+
+                Add Department
+
+            </button>
+
+
+        </header>
+
+
+
+        <!-- =================================================
+             DEPARTMENT STATISTICS
+        ================================================== -->
+
+        <section class="stats-grid">
+
+
+            <!-- TOTAL DEPARTMENTS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon departments-icon">
+                    ▤
+                </div>
+
+
+                <div>
+
+                    <p>
+                        Total Departments
+                    </p>
+
+                    <h2 id="departmentCount">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- TOTAL EMPLOYEES -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon employees-icon">
+                    👥
+                </div>
+
+
+                <div>
+
+                    <p>
+                        Total Employees
+                    </p>
+
+                    <h2 id="employeeCount">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             DEPARTMENT TABLE
+        ================================================== -->
+
+        <section class="content-card">
+
+
+            <!-- HEADER -->
+
+            <div class="section-header">
+
+
+                <div>
+
+                    <h2>
+                        Departments
+                    </h2>
+
+
+                    <p>
+                        Manage all departments
+                        in the organization.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- SEARCH -->
+
+            <div class="filter-bar">
+
+
+                <div class="search-box">
+
+
+                    <span>
+                        ⌕
+                    </span>
+
+
+                    <input
+                            type="text"
+                            id="departmentSearch"
+                            placeholder="Search departments..."
+                    >
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- TABLE -->
+
+            <div class="table-container">
+
+
+                <table>
+
+
+                    <thead>
+
+                    <tr>
+
+                        <th>
+                            ID
+                        </th>
+
+                        <th>
+                            Department
+                        </th>
+
+                        <th>
+                            Employees
+                        </th>
+
+                        <th>
+                            Actions
+                        </th>
+
+                    </tr>
+
+                    </thead>
+
+
+
+                    <tbody
+                            id="departmentTableBody">
+                    </tbody>
+
+
+                </table>
+
+
+
+                <!-- EMPTY STATE -->
+
+                <div
+                        id="emptyState"
+                        class="empty-state">
+
+
+                    <div>
+                        ▤
+                    </div>
+
+
+                    <h3>
+                        No departments found
+                    </h3>
+
+
+                    <p>
+                        Create your first department
+                        to get started.
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     DEPARTMENT MODAL
+====================================================== -->
+
+<div
+        id="departmentModal"
+        class="modal-overlay">
+
+
+    <div class="modal">
+
+
+        <!-- MODAL HEADER -->
+
+        <div class="modal-header">
+
+
+            <div>
+
+                <h2 id="modalTitle">
+                    Add Department
+                </h2>
+
+
+                <p>
+                    Enter the department name below.
+                </p>
+
+            </div>
+
+
+            <button
+                    class="close-btn"
+                    onclick="closeDepartmentModal()">
+
+                ×
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- FORM -->
+
+        <form id="departmentForm">
+
+
+            <!-- HIDDEN ID -->
+
+            <input
+                    type="hidden"
+                    id="departmentId"
+            >
+
+
+
+            <!-- DEPARTMENT NAME -->
+
+            <div class="form-group">
+
+
+                <label for="departmentName">
+                    Department Name
+                </label>
+
+
+                <input
+                        type="text"
+                        id="departmentName"
+                        placeholder="Example: Engineering"
+                        required
+                >
+
+
+            </div>
+
+
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="modal-actions">
+
+
+                <button
+                        type="button"
+                        class="secondary-btn"
+                        onclick="closeDepartmentModal()">
+
+                    Cancel
+
+                </button>
+
+
+
+                <button
+                        type="submit"
+                        class="primary-btn">
+
+                    Save Department
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     TOAST
+====================================================== -->
+
+<div
+        id="toast"
+        class="toast">
+
+
+    <span id="toastMessage">
+    </span>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script>
+
+
+    // =====================================================
+    // API
+    // =====================================================
+
+    const DEPARTMENT_API =
+        "/api/departments";
+
+    const EMPLOYEE_API =
+        "/api/employees";
+
+
+    let departments = [];
+
+    let employees = [];
+
+
+    // =====================================================
+    // PAGE LOAD
+    // =====================================================
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        () => {
+
+            loadDepartments();
+
+            loadEmployees();
+
+        }
+    );
+
+
+    // =====================================================
+    // LOAD DEPARTMENTS
+    // =====================================================
+
+    async function loadDepartments() {
+
+        try {
+
+            const response =
+                await fetch(
+                    DEPARTMENT_API
+                );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Failed to load departments"
+                );
+
+            }
+
+
+            departments =
+                await response.json();
+
+
+            displayDepartments(
+                departments
+            );
+
+
+            updateDepartmentStatistics();
+
+
+        } catch (error) {
+
+            console.error(
+                "Department error:",
+                error
+            );
+
+
+            showToast(
+                "Unable to load departments"
+            );
+
+        }
+
+    }
+
+
+    // =====================================================
+    // LOAD EMPLOYEES
+    // =====================================================
+
+    async function loadEmployees() {
+
+        try {
+
+            const response =
+                await fetch(
+                    EMPLOYEE_API
+                );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Failed to load employees"
+                );
+
+            }
+
+
+            employees =
+                await response.json();
+
+
+            updateDepartmentStatistics();
+
+
+            displayDepartments(
+                departments
+            );
+
+
+        } catch (error) {
+
+            console.error(
+                "Employee error:",
+                error
+            );
+
+        }
+
+    }
+
+
+    // =====================================================
+    // DISPLAY DEPARTMENTS
+    // =====================================================
+
+    function displayDepartments(
+        departmentList
+    ) {
+
+        const tableBody =
+            document.getElementById(
+                "departmentTableBody"
+            );
+
+
+        const emptyState =
+            document.getElementById(
+                "emptyState"
+            );
+
+
+        tableBody.innerHTML = "";
+
+
+        if (
+            departmentList.length === 0
+        ) {
+
+            emptyState.style.display =
+                "block";
+
+            return;
+
+        }
+
+
+        emptyState.style.display =
+            "none";
+
+
+        departmentList.forEach(
+            department => {
+
+
+                const employeeCount =
+                    employees.filter(
+                        employee => {
+
+                            if (
+                                !employee.department
+                            ) {
+
+                                return false;
+
+                            }
+
+
+                            return (
+                                employee.department
+                                    .toString()
+                                    .trim()
+                                    .toLowerCase()
+                                ===
+                                department.name
+                                    .toString()
+                                    .trim()
+                                    .toLowerCase()
+                            );
+
+                        }
+                    ).length;
+
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                row.innerHTML = `
+
+                <td>
+                    ${department.id}
+                </td>
+
+
+                <td>
+
+                    <span class="employee-name">
+
+                        ${department.name}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    <span class="department-badge">
+
+                        ${employeeCount}
+                        Employee${employeeCount === 1 ? "" : "s"}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    <div class="action-buttons">
+
+
+                        <button
+                            class="action-btn"
+                            onclick="editDepartment(${department.id})">
+
+                            ✎
+
+                        </button>
+
+
+                        <button
+                            class="action-btn delete-btn"
+                            onclick="deleteDepartment(${department.id})">
+
+                            🗑
+
+                        </button>
+
+
+                    </div>
+
+                </td>
+
+            `;
+
+
+                tableBody.appendChild(
+                    row
+                );
+
+            }
+        );
+
+    }
+
+
+    // =====================================================
+    // UPDATE STATISTICS
+    // =====================================================
+
+    function updateDepartmentStatistics() {
+
+        document.getElementById(
+            "departmentCount"
+        ).textContent =
+            departments.length;
+
+
+        document.getElementById(
+            "employeeCount"
+        ).textContent =
+            employees.length;
+
+    }
+
+
+    // =====================================================
+    // SEARCH DEPARTMENTS
+    // =====================================================
+
+    document.getElementById(
+        "departmentSearch"
+    ).addEventListener(
+        "input",
+        function () {
+
+
+            const searchText =
+                this.value
+                    .toLowerCase()
+                    .trim();
+
+
+            const filteredDepartments =
+                departments.filter(
+                    department => {
+
+
+                        const name =
+                            department.name
+                                ? department.name
+                                    .toLowerCase()
+                                : "";
+
+
+                        return name.includes(
+                            searchText
+                        );
+
+                    }
+                );
+
+
+            displayDepartments(
+                filteredDepartments
+            );
+
+        }
+    );
+
+
+    // =====================================================
+    // OPEN ADD DEPARTMENT MODAL
+    // =====================================================
+
+    function openDepartmentModal() {
+
+
+        document.getElementById(
+            "departmentForm"
+        ).reset();
+
+
+        document.getElementById(
+            "departmentId"
+        ).value = "";
+
+
+        document.getElementById(
+            "modalTitle"
+        ).textContent =
+            "Add Department";
+
+
+        document.getElementById(
+            "departmentModal"
+        ).classList.add(
+            "show"
+        );
+
+    }
+
+
+    // =====================================================
+    // CLOSE DEPARTMENT MODAL
+    // =====================================================
+
+    function closeDepartmentModal() {
+
+        document.getElementById(
+            "departmentModal"
+        ).classList.remove(
+            "show"
+        );
+
+    }
+
+
+    // =====================================================
+    // CREATE / UPDATE DEPARTMENT
+    // =====================================================
+
+    document.getElementById(
+        "departmentForm"
+    ).addEventListener(
+        "submit",
+        async function(event) {
+
+
+            event.preventDefault();
+
+
+            const id =
+                document.getElementById(
+                    "departmentId"
+                ).value;
+
+
+            const department = {
+
+                name:
+                    document.getElementById(
+                        "departmentName"
+                    ).value.trim()
+
+            };
+
+
+            if (
+                department.name === ""
+            ) {
+
+                showToast(
+                    "Department name is required"
+                );
+
+                return;
+
+            }
+
+
+            try {
+
+
+                const url =
+                    id
+                        ? `${DEPARTMENT_API}/${id}`
+                        : DEPARTMENT_API;
+
+
+                const method =
+                    id
+                        ? "PUT"
+                        : "POST";
+
+
+                const response =
+                    await fetch(
+                        url,
+                        {
+
+                            method: method,
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/json"
+
+                            },
+
+                            body:
+                                JSON.stringify(
+                                    department
+                                )
+
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message ||
+                        "Failed to save department"
+                    );
+
+                }
+
+
+                closeDepartmentModal();
+
+
+                await loadDepartments();
+
+
+                showToast(
+                    id
+                        ? "Department updated successfully"
+                        : "Department added successfully"
+                );
+
+
+            } catch (error) {
+
+
+                console.error(
+                    "Save department error:",
+                    error
+                );
+
+
+                showToast(
+                    error.message
+                );
+
+            }
+
+        }
+    );
+
+
+    // =====================================================
+    // EDIT DEPARTMENT
+    // =====================================================
+
+    async function editDepartment(id) {
+
+        try {
+
+
+            const response =
+                await fetch(
+                    `${DEPARTMENT_API}/${id}`
+                );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Unable to load department"
+                );
+
+            }
+
+
+            const department =
+                await response.json();
+
+
+            document.getElementById(
+                "modalTitle"
+            ).textContent =
+                "Edit Department";
+
+
+            document.getElementById(
+                "departmentId"
+            ).value =
+                department.id;
+
+
+            document.getElementById(
+                "departmentName"
+            ).value =
+                department.name;
+
+
+            document.getElementById(
+                "departmentModal"
+            ).classList.add(
+                "show"
+            );
+
+
+        } catch (error) {
+
+
+            console.error(
+                "Edit department error:",
+                error
+            );
+
+
+            showToast(
+                error.message
+            );
+
+        }
+
+    }
+
+
+    // =====================================================
+    // DELETE DEPARTMENT
+    // =====================================================
+
+    async function deleteDepartment(id) {
+
+
+        const department =
+            departments.find(
+                department =>
+                    department.id === id
+            );
+
+
+        if (!department) {
+
+            return;
+
+        }
+
+
+        // Check whether employees belong
+        // to this department
+
+        const employeeCount =
+            employees.filter(
+                employee => {
+
+                    if (
+                        !employee.department
+                    ) {
+
+                        return false;
+
+                    }
+
+
+                    return (
+                        employee.department
+                            .toString()
+                            .trim()
+                            .toLowerCase()
+                        ===
+                        department.name
+                            .toString()
+                            .trim()
+                            .toLowerCase()
+                    );
+
+                }
+            ).length;
+
+
+        if (employeeCount > 0) {
+
+            showToast(
+                `Cannot delete ${department.name}. ` +
+                `${employeeCount} employee(s) belong to this department.`
+            );
+
+            return;
+
+        }
+
+
+        const confirmed =
+            confirm(
+                `Are you sure you want to delete ` +
+                `"${department.name}"?`
+            );
+
+
+        if (!confirmed) {
+
+            return;
+
+        }
+
+
+        try {
+
+
+            const response =
+                await fetch(
+                    `${DEPARTMENT_API}/${id}`,
+                    {
+
+                        method: "DELETE"
+
+                    }
+                );
+
+
+            if (!response.ok) {
+
+
+                let message =
+                    "Failed to delete department";
+
+
+                try {
+
+                    const data =
+                        await response.json();
+
+
+                    message =
+                        data.message ||
+                        message;
+
+                } catch (error) {
+
+                    // Empty response
+
+                }
+
+
+                throw new Error(
+                    message
+                );
+
+            }
+
+
+            await loadDepartments();
+
+
+            showToast(
+                "Department deleted successfully"
+            );
+
+
+        } catch (error) {
+
+
+            console.error(
+                "Delete department error:",
+                error
+            );
+
+
+            showToast(
+                error.message
+            );
+
+        }
+
+    }
+
+
+    // =====================================================
+    // TOAST
+    // =====================================================
+
+    function showToast(message) {
+
+
+        const toast =
+            document.getElementById(
+                "toast"
+            );
+
+
+        const messageElement =
+            document.getElementById(
+                "toastMessage"
+            );
+
+
+        messageElement.textContent =
+            message;
+
+
+        toast.classList.add(
+            "show"
+        );
+
+
+        setTimeout(
+            () => {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            3000
+        );
+
+    }
+
+
+</script>
+
+
+</body>
+
+</html>

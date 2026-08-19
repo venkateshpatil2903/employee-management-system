@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Hub - Dashboard</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+    <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                E
+            </div>
+
+            <div>
+
+                <h2>
+                    Employee Hub
+                </h2>
+
+                <span>
+                    Management System
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="navigation">
+
+
+            <!-- DASHBOARD -->
+
+            <a href="/"
+               class="nav-item active">
+
+                <span>
+                    ▦
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <!-- EMPLOYEES -->
+
+            <a href="/employees.html"
+               class="nav-item">
+
+                <span>
+                    👥
+                </span>
+
+                Employees
+
+            </a>
+
+
+            <!-- DEPARTMENTS -->
+
+            <a href="/departments.html"
+               class="nav-item">
+
+                <span>
+                    ▤
+                </span>
+
+                Departments
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- SIDEBAR BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+
+            <div class="api-status">
+
+                <span class="status-dot">
+                </span>
+
+
+                <div>
+
+                    <strong>
+                        API Connected
+                    </strong>
+
+                    <small>
+                        Spring Boot
+                    </small>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =================================================
+         MAIN CONTENT
+    ================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+
+            <div>
+
+
+                <p class="breadcrumb">
+                    Dashboard
+                </p>
+
+
+                <h1>
+                    Employee Management
+                </h1>
+
+
+                <p class="subtitle">
+                    Manage employees, departments and
+                    salaries from one place.
+                </p>
+
+
+            </div>
+
+
+            <button
+                    class="primary-btn"
+                    onclick="openEmployeeModal()">
+
+                <span>
+                    +
+                </span>
+
+                Add Employee
+
+            </button>
+
+
+        </header>
+
+
+
+        <!-- =================================================
+             STATISTICS
+        ================================================== -->
+
+        <section class="stats-grid">
+
+
+            <!-- TOTAL EMPLOYEES -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon employees-icon">
+                    👥
+                </div>
+
+
+                <div>
+
+                    <p>
+                        Total Employees
+                    </p>
+
+                    <h2 id="employeeCount">
+                        0
+                    </h2>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- DEPARTMENTS -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon departments-icon">
+                    ▤
+                </div>
+
+
+                <div>
+
+                    <p>
+                        Departments
+                    </p>
+
+                    <h2 id="departmentCount">
+                        0
+                    </h2>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- AVERAGE SALARY -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon salary-icon">
+                    ₹
+                </div>
+
+
+                <div>
+
+                    <p>
+                        Average Salary
+                    </p>
+
+                    <h2 id="averageSalary">
+                        ₹0
+                    </h2>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- HIGHEST SALARY -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon team-icon">
+                    ★
+                </div>
+
+
+                <div>
+
+                    <p>
+                        Highest Salary
+                    </p>
+
+                    <h2 id="highestSalary">
+                        ₹0
+                    </h2>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             EMPLOYEE OVERVIEW
+        ================================================== -->
+
+        <section class="content-card">
+
+
+            <!-- SECTION HEADER -->
+
+            <div class="section-header">
+
+
+                <div>
+
+                    <h2>
+                        Employee Overview
+                    </h2>
+
+                    <p>
+                        Search, filter and sort employees
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- FILTER BAR -->
+
+            <div class="filter-bar">
+
+
+                <!-- SEARCH -->
+
+                <div class="search-box">
+
+
+                    <span>
+                        ⌕
+                    </span>
+
+
+                    <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search employees..."
+                    >
+
+
+                </div>
+
+
+
+                <!-- DEPARTMENT FILTER -->
+
+                <select id="departmentFilter">
+
+                    <option value="">
+                        All Departments
+                    </option>
+
+                </select>
+
+
+
+                <!-- SORT -->
+
+                <select id="sortSelect">
+
+                    <option value="">
+                        Sort By
+                    </option>
+
+                    <option value="salary-asc">
+                        Salary: Low to High
+                    </option>
+
+                    <option value="salary-desc">
+                        Salary: High to Low
+                    </option>
+
+                    <option value="name">
+                        Name: A-Z
+                    </option>
+
+                </select>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 TABLE
+            ================================================== -->
+
+            <div class="table-container">
+
+
+                <table>
+
+
+                    <thead>
+
+                    <tr>
+
+                        <th>
+                            ID
+                        </th>
+
+                        <th>
+                            Employee
+                        </th>
+
+                        <th>
+                            Email
+                        </th>
+
+                        <th>
+                            Department
+                        </th>
+
+                        <th>
+                            Salary
+                        </th>
+
+                        <th>
+                            Actions
+                        </th>
+
+                    </tr>
+
+                    </thead>
+
+
+
+                    <tbody id="employeeTableBody">
+                    </tbody>
+
+
+                </table>
+
+
+
+                <!-- EMPTY STATE -->
+
+                <div
+                        id="emptyState"
+                        class="empty-state">
+
+
+                    <div>
+                        👥
+                    </div>
+
+
+                    <h3>
+                        No employees found
+                    </h3>
+
+
+                    <p>
+                        Add your first employee
+                        to get started.
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     EMPLOYEE MODAL
+====================================================== -->
+
+<div
+        id="employeeModal"
+        class="modal-overlay">
+
+
+    <div class="modal">
+
+
+        <!-- MODAL HEADER -->
+
+        <div class="modal-header">
+
+
+            <div>
+
+                <h2 id="modalTitle">
+                    Add Employee
+                </h2>
+
+
+                <p>
+                    Enter employee information below.
+                </p>
+
+            </div>
+
+
+            <button
+                    class="close-btn"
+                    onclick="closeEmployeeModal()">
+
+                ×
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- FORM -->
+
+        <form id="employeeForm">
+
+
+            <!-- HIDDEN ID -->
+
+            <input
+                    type="hidden"
+                    id="employeeId"
+            >
+
+
+
+            <!-- NAME -->
+
+            <div class="form-group">
+
+
+                <label for="name">
+                    Full Name
+                </label>
+
+
+                <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter employee name"
+                        required
+                >
+
+
+            </div>
+
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+
+                <label for="email">
+                    Email
+                </label>
+
+
+                <input
+                        type="email"
+                        id="email"
+                        placeholder="employee@example.com"
+                        required
+                >
+
+
+            </div>
+
+
+
+            <!-- DEPARTMENT + SALARY -->
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+
+                    <label for="department">
+                        Department
+                    </label>
+
+
+                    <select
+                            id="department"
+                            required>
+
+                    </select>
+
+
+                </div>
+
+
+
+                <div class="form-group">
+
+
+                    <label for="salary">
+                        Salary
+                    </label>
+
+
+                    <input
+                            type="number"
+                            id="salary"
+                            placeholder="50000"
+                            required
+                    >
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ACTIONS -->
+
+            <div class="modal-actions">
+
+
+                <button
+                        type="button"
+                        class="secondary-btn"
+                        onclick="closeEmployeeModal()">
+
+                    Cancel
+
+                </button>
+
+
+
+                <button
+                        type="submit"
+                        class="primary-btn">
+
+                    Save Employee
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     TOAST
+====================================================== -->
+
+<div
+        id="toast"
+        class="toast">
+
+
+    <span id="toastMessage">
+    </span>
+
+
+</div>
+
+
+
+<!-- JAVASCRIPT -->
+
+<script src="script.js">
+</script>
+
+
+</body>
+
+</html>
